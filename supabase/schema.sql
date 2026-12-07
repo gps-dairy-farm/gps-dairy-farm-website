@@ -134,3 +134,9 @@ drop policy if exists "teacher manage attendance" on public.attendance;
 create policy "teacher manage attendance" on public.attendance for all to authenticated
 using (public.current_school_role() = 'teacher')
 with check (public.current_school_role() = 'teacher');
+
+
+-- Allow signed-in staff to use these tables; row-level security above limits each action.
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.profiles, public.students, public.assessments, public.marks, public.attendance to authenticated;
+revoke all on public.profiles, public.students, public.assessments, public.marks, public.attendance from anon;
